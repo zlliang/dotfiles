@@ -45,6 +45,11 @@ set -gx PNPM_HOME "$HOME/.pnpm"
 # Python
 set -gx VIRTUAL_ENV_DISABLE_PROMPT "true"
 
+# Rust
+if test -f "$HOME/.cargo/env.fish"
+  source "$HOME/.cargo/env.fish"
+end
+
 {%- if "work" in mise_env %}
 
 # Work identity
