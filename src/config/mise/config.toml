@@ -20,7 +20,7 @@ npm.package_manager = "npm"
 "npm:corepack" = { version = "latest", allow_builds = true }
 "python" = "latest"
 "uv" = "latest"
-"rust" = "latest"
+"rust" = { version = "latest", components = ["rust-src"] }
 # AI tools
 "pi" = "latest"
 
