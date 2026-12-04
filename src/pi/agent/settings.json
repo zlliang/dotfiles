@@ -1,15 +1,16 @@
 {
-  {%- set last_changelog_version = exec(command="jq -r \".lastChangelogVersion // empty\" \"$HOME/.pi/agent/settings.json\" 2>/dev/null || true") %}
-  {%- if last_changelog_version %}
-  "lastChangelogVersion": "{{ last_changelog_version }}",
+  {%- set settingsExists = exec(command="test -f \"$HOME/.pi/agent/settings.json\" && echo 1 || true") %}
+  {%- if settingsExists %}
+  {%- set settings = read_json(path=get_env(name="HOME") ~ "/.pi/agent/settings.json") %}
+  {%- if settings.lastChangelogVersion %}
+  "lastChangelogVersion": {{ settings.lastChangelogVersion | json_encode }},
   {%- endif %}
-  {%- set device_id = exec(command="jq -r \".deviceId // empty\" \"$HOME/.pi/agent/settings.json\" 2>/dev/null || true") %}
-  {%- set extension_changelog_versions = exec(command="jq -c '.extensionChangelogVersions // empty' \"$HOME/.pi/agent/settings.json\" 2>/dev/null || true") %}
-  {%- if extension_changelog_versions %}
-  "extensionChangelogVersions": {{ extension_changelog_versions }},
+  {%- if settings.extensionChangelogVersions %}
+  "extensionChangelogVersions": {{ settings.extensionChangelogVersions | json_encode(pretty=true) | replace(from="\n", to="\n  ") }},
   {%- endif %}
-  {%- if device_id %}
-  "deviceId": "{{ device_id }}",
+  {%- if settings.deviceId %}
+  "deviceId": {{ settings.deviceId | json_encode }},
+  {%- endif %}
   {%- endif %}
   "theme": "github-light-default/github-dark-default",
   "fullscreenExitOutput": "resume-hint",
