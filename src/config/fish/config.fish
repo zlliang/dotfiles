@@ -7,7 +7,6 @@ set -gx EDITOR "{{ "code --wait" if os() == "macos" else "vim" }}"
 # Homebrew
 /opt/homebrew/bin/brew shellenv | source
 set -gx HOMEBREW_NO_ENV_HINTS 1
-set -gx HOMEBREW_NO_REQUIRE_TAP_TRUST 1
 
 {%- endif %}
 
