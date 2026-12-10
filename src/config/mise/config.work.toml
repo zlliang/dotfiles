@@ -9,6 +9,7 @@
 hide = true
 run = [
   { task = "update:packages" },
+  { task = "update:brew" },
   { task = "update:mise" },
   { task = "update:pnpm" },
   { task = "update:pi" },

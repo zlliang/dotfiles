@@ -36,6 +36,7 @@ run = [
 hide = true
 run = [
   { task = "update:packages" },
+  { task = "update:brew" },
   { task = "update:mise" },
   { task = "update:pnpm" },
   { task = "update:pi" },
@@ -52,6 +53,11 @@ run = ["git pull --ff-only", "mise bootstrap -y"]
 description = "Upgrade managed system packages"
 dir = "{{ env.HOME }}/workspace/github/zlliang/dotfiles"
 run = "mise bootstrap packages upgrade -y"
+
+[tasks."update:brew"]
+description = "Update Homebrew formulae"
+skip_if = "! command -v brew"
+run = ["brew update", "brew upgrade -y"]
 
 [tasks."update:mise"]
 description = "Update mise and managed tools"
