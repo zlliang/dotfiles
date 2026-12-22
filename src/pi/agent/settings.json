@@ -28,7 +28,7 @@
   "defaultProjectTrust": "always",
   {%- if "work" in mise_env %}
   "defaultProvider": "booking-genai",
-  "defaultModel": "claude-haiku-5-5",
+  "defaultModel": "deepseek-v4.1-flash-1017",
   "defaultThinkingLevel": "high"
   {%- else %}
   "defaultProvider": "deepseek",
