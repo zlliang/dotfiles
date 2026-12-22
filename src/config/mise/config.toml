@@ -77,7 +77,6 @@ description = "Update global agent skills"
 run = [
   "rm -rf ~/.agents ~/.pi/agent/skills",
   "npx -y skills add zlliang/skills --full-depth -g -y -a amp",
-  "npx -y skills add obsidianmd/obsidian-skills --skill obsidian-cli obsidian-markdown obsidian-bases json-canvas --full-depth -g -y -a amp",
 ]
 
 [tasks."update:rex"]
