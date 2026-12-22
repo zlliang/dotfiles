@@ -40,6 +40,7 @@ set -gx COREPACK_INTEGRITY_KEYS "0"
 {%- endif %}
 set -gx COREPACK_ENABLE_AUTO_PIN 0
 set -gx PNPM_HOME "$HOME/.pnpm"
+fish_add_path -g "$PNPM_HOME/bin"
 
 # Python
 set -gx VIRTUAL_ENV_DISABLE_PROMPT "true"
